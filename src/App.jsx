@@ -1,0 +1,460 @@
+import { useEffect, useState } from 'react'
+import { asset, clients, editions, faqs, industries, platformInfo, solutions, steps } from './content.js'
+
+const PHONE = '+91-22-62466246'
+const PHONE_ALT = '+91 9999266246'
+const EMAIL = 'sales@visionsol.in'
+const ADDRESS = 'Office No. 1902, G Square Business Park, Sector 30A, Vashi, Navi Mumbai 400703, Maharashtra'
+const tel = (n) => `tel:${n.replace(/[^+\d]/g, '')}`
+
+const NAV = [
+  ['Solutions', '#solutions'],
+  ['Platforms', '#platforms'],
+  ['Industries', '#industries'],
+  ['Pricing', '#pricing'],
+  ['About', '#about'],
+  ['Contact', '#contact'],
+]
+
+/* ---------- icons (simple line icons, 24px grid) ---------- */
+const P = {
+  erp: 'M4 5h16v14H4zM4 9h16M9 9v10',
+  custom: 'M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z',
+  cloud: 'M7 18a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5z',
+  people: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.3a3.5 3.5 0 0 1 0 6.4M18 14a6.5 6.5 0 0 1 3.5 6',
+  ai: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7z',
+  support: 'M4 13a8 8 0 0 1 16 0M4 13v4a2 2 0 0 0 2 2h1v-6H4zM20 13v4a2 2 0 0 1-2 2h-1v-6h3zM17 19c0 1.5-2 2-5 2',
+  check: 'M5 12.5l4.5 4.5L19 7.5',
+  arrow: 'M5 12h14M13 6l6 6-6 6',
+  phone: 'M5 4h3l1.6 4-2 1.3a11 11 0 0 0 5.1 5.1L14 12.4l4 1.6v3a2 2 0 0 1-2 2A13 13 0 0 1 3 6a2 2 0 0 1 2-2z',
+  mail: 'M3 6h18v12H3zM3 7l9 6 9-6',
+  pin: 'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+  plus: 'M12 5v14M5 12h14',
+  star: 'M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z',
+  shield: 'M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z',
+  globe: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.6 3.7 5.7 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.7-3.7-9S9.5 5.6 12 3z',
+  layers: 'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5',
+  menu: 'M4 7h16M4 12h16M4 17h16',
+  close: 'M6 6l12 12M18 6L6 18',
+}
+const Icon = ({ d, size = 22, sw = 1.6 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d={P[d]} />
+  </svg>
+)
+const SOLUTION_ICONS = ['erp', 'custom', 'cloud', 'people', 'ai', 'support']
+
+/* ---------- header ---------- */
+function Header() {
+  const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 8)
+    on()
+    window.addEventListener('scroll', on, { passive: true })
+    return () => window.removeEventListener('scroll', on)
+  }, [])
+  return (
+    <>
+      <div className="topbar">
+        <div className="wrap topbar__in">
+          <span className="topbar__badge"><Icon d="star" size={14} sw={1.8} /> Authorised 5-Star Certified Tally Partner</span>
+          <span className="topbar__links">
+            <a href={tel(PHONE)}><Icon d="phone" size={14} /> {PHONE}</a>
+            <a href={`mailto:${EMAIL}`}><Icon d="mail" size={14} /> {EMAIL}</a>
+          </span>
+        </div>
+      </div>
+      <header className={`header ${scrolled ? 'is-scrolled' : ''}`}>
+        <div className="wrap header__in">
+          <a href="#top" className="brand" aria-label="Seerweb ERP Solution, home">
+            <img src={asset('seerweb-logo.webp')} alt="Seerweb ERP Solution Pvt. Ltd." />
+          </a>
+          <nav className={`nav ${open ? 'is-open' : ''}`} aria-label="Main">
+            {NAV.map(([l, h]) => (
+              <a key={h} href={h} onClick={() => setOpen(false)}>{l}</a>
+            ))}
+            <a href="#contact" className="btn btn--primary nav__cta-m" onClick={() => setOpen(false)}>Talk to an expert</a>
+          </nav>
+          <div className="header__right">
+            <a href="#contact" className="btn btn--primary header__cta">Talk to an expert</a>
+            <button className="burger" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}>
+              <Icon d={open ? 'close' : 'menu'} />
+            </button>
+          </div>
+        </div>
+      </header>
+    </>
+  )
+}
+
+/* ---------- hero ---------- */
+const NODES = [
+  ['TallyPrime', 'Accounting & GST', 50, 8],
+  ['TallyPrime Server', 'Multi-user scale', 92, 38],
+  ['Tally Cloud', 'Access anywhere', 77, 88],
+  ['Spine HRMS', 'Payroll & HR', 23, 88],
+  ['Pucho AI', 'Automation', 8, 38],
+]
+
+function HubDiagram() {
+  return (
+    <div className="hub" aria-label="Seerweb connects TallyPrime, TallyPrime Server, Tally Cloud, Spine HRMS and Pucho AI">
+      <svg className="hub__lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="ln" x1="0" x2="1">
+            <stop offset="0" stopColor="#00AEE4" />
+            <stop offset="1" stopColor="#62518F" />
+          </linearGradient>
+        </defs>
+        <circle cx="50" cy="52" r="34" className="hub__ring" />
+        <circle cx="50" cy="52" r="22" className="hub__ring hub__ring--in" />
+        {NODES.map(([n, , x, y]) => (
+          <line key={n} x1="50" y1="52" x2={x} y2={y} stroke="url(#ln)" className="hub__line" />
+        ))}
+      </svg>
+      <div className="hub__core">
+        <img src={asset('seerweb-mark.webp')} alt="" />
+        <span>Seerweb</span>
+      </div>
+      {NODES.map(([n, s, x, y], i) => (
+        <div key={n} className="hub__node" style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${i * 0.12}s` }}>
+          <strong>{n}</strong>
+          <small>{s}</small>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+function Hero() {
+  return (
+    <section className="hero" id="top">
+      <div className="hero__grid" aria-hidden="true" />
+      <div className="wrap hero__in">
+        <div className="hero__copy">
+          <span className="eyebrow"><span className="dot" /> Enterprise technology &amp; ERP partner</span>
+          <h1>
+            Technology that <span className="grad">connects</span> every part of your business.
+          </h1>
+          <p className="lead">
+            Seerweb implements, integrates and supports TallyPrime, Spine HRMS and Pucho AI, so finance, people and
+            operations run on one dependable foundation.
+          </p>
+          <div className="hero__ctas">
+            <a href="#contact" className="btn btn--primary btn--lg">Book a free consultation <Icon d="arrow" size={18} /></a>
+            <a href="#solutions" className="btn btn--ghost btn--lg">Explore solutions</a>
+          </div>
+          <ul className="hero__trust">
+            <li><strong>5★</strong><span>Certified Tally Partner</span></li>
+            <li><strong>15+</strong><span>Years of Tally expertise</span></li>
+            <li><strong>5</strong><span>Enterprise platforms</span></li>
+          </ul>
+        </div>
+        <HubDiagram />
+      </div>
+    </section>
+  )
+}
+
+/* ---------- sections ---------- */
+function Clients() {
+  return (
+    <section className="clients">
+      <div className="wrap">
+        <p className="clients__title">Trusted by organisations across warehousing, manufacturing, distribution and education</p>
+        <div className="clients__row">
+          {clients.map((c) => (
+            <span key={c.name} className="clients__logo" title={c.name}>
+              <img src={c.src} alt={c.name} loading="lazy" />
+            </span>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Head({ kicker, title, text, center }) {
+  return (
+    <div className={`head ${center ? 'head--center' : ''}`}>
+      <span className="kicker">{kicker}</span>
+      <h2>{title}</h2>
+      {text && <p>{text}</p>}
+    </div>
+  )
+}
+
+function Solutions() {
+  return (
+    <section className="section" id="solutions">
+      <div className="wrap">
+        <Head kicker="Solutions" title="End-to-end business software, delivered by one team" text="We license, implement and support leading business software, configured for Indian compliance and the way your teams work." />
+        <div className="cards">
+          {solutions.map((s, i) => (
+            <article key={s.title} className="card">
+              <span className="card__icon"><Icon d={SOLUTION_ICONS[i]} /></span>
+              <h3>{s.title}</h3>
+              <p>{s.long}</p>
+              <ul className="ticks">
+                {s.points.map((p) => (
+                  <li key={p}><Icon d="check" size={16} sw={2} /> {p}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Platforms() {
+  const names = Object.keys(platformInfo)
+  const [active, setActive] = useState(names[0])
+  const detail = {
+    TallyPrime: ['Silver (single user) and Gold (multi-user) editions', 'GST, e-invoicing and e-way bills', 'Inventory, payroll and MIS reports'],
+    'TallyPrime Server': ['High-concurrency access for large teams', 'Centralised data with role-based security', 'Monitoring and access control'],
+    'Spine HRMS': ['Payroll, attendance and leave', 'PF, ESI and TDS compliance', 'Employee self-service'],
+    'Pucho AI': ['AI-assisted customer engagement', 'Lead capture and follow-up', 'Automated approvals and reminders'],
+    'Tally Cloud': ['Tally on the cloud, from any device', 'Tally Virtual User (TVU) licences', 'Multi-branch data synchronisation'],
+  }
+  return (
+    <section className="section section--tint" id="platforms">
+      <div className="wrap">
+        <Head kicker="Platforms" title="Five platforms. One accountable partner." text="Every platform is licensed, configured and supported in-house, so you always know who to call." />
+        <div className="plat">
+          <div className="plat__tabs" role="tablist" aria-label="Platforms">
+            {names.map((n) => (
+              <button key={n} role="tab" aria-selected={active === n} className={active === n ? 'is-on' : ''} onClick={() => setActive(n)}>
+                <span>{n}</span>
+                <small>{platformInfo[n]}</small>
+              </button>
+            ))}
+          </div>
+          <div className="plat__panel" role="tabpanel">
+            <span className="kicker">{active}</span>
+            <h3>{platformInfo[active]}</h3>
+            <ul className="ticks ticks--lg">
+              {detail[active].map((d) => (
+                <li key={d}><Icon d="check" size={18} sw={2} /> {d}</li>
+              ))}
+            </ul>
+            <a href="#contact" className="btn btn--primary">Ask about {active} <Icon d="arrow" size={18} /></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Approach() {
+  return (
+    <section className="section">
+      <div className="wrap">
+        <Head kicker="Our approach" title="A proven path from first conversation to everyday support" center />
+        <ol className="steps">
+          {steps.map(([t, d], i) => (
+            <li key={t}>
+              <span className="steps__n">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{t}</h3>
+              <p>{d}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )
+}
+
+function Industries() {
+  return (
+    <section className="section section--dark" id="industries">
+      <div className="wrap">
+        <Head kicker="Industries" title="Configured for the way your sector works" text="Industry-specific setups for inventory, compliance and reporting." />
+        <div className="inds">
+          {industries.map(([t, d]) => (
+            <div key={t} className="ind">
+              <h3>{t}</h3>
+              <p>{d}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function About() {
+  const values = [
+    ['star', 'Certified expertise', 'An authorised 5-Star Certified Tally Partner with more than 15 years of hands-on Tally experience.'],
+    ['layers', 'One integrated stack', 'ERP, HR and AI automation from a single partner, wired into one workflow.'],
+    ['shield', 'Safe migrations', 'We back up, migrate and verify your data before your team switches over.'],
+    ['support', 'Local, responsive support', 'Onsite across Navi Mumbai and Mumbai, and remote support wherever you are.'],
+  ]
+  return (
+    <section className="section" id="about">
+      <div className="wrap about">
+        <div className="about__copy">
+          <Head kicker="Why Seerweb" title="A technology partner that stays after go-live" text="Seerweb ERP Solution Pvt. Ltd. is an enterprise technology and ERP solutions partner based in Vashi, Navi Mumbai. We help growing businesses choose, implement and run the software that keeps them compliant and efficient." />
+          <a href="#contact" className="btn btn--ghost">Meet our consultants <Icon d="arrow" size={18} /></a>
+        </div>
+        <div className="values">
+          {values.map(([ic, t, d]) => (
+            <div key={t} className="value">
+              <span className="card__icon"><Icon d={ic} /></span>
+              <div>
+                <h3>{t}</h3>
+                <p>{d}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Pricing() {
+  return (
+    <section className="section section--tint" id="pricing">
+      <div className="wrap">
+        <Head kicker="TallyPrime editions" title="Genuine licences at partner pricing" text="Setup and support from a 5-Star certified team. Ask us for today's best price." center />
+        <div className="prices">
+          {editions.map((e) => (
+            <article key={e.name} className={`price ${e.popular ? 'price--pop' : ''}`}>
+              {e.popular && <span className="price__tag">Most popular</span>}
+              <h3>{e.name}</h3>
+              <p className="price__who">{e.who}</p>
+              <p className="price__amt">{e.price}</p>
+              <ul className="ticks">
+                {e.features.map((f) => (
+                  <li key={f}><Icon d="check" size={16} sw={2} /> {f}</li>
+                ))}
+              </ul>
+              <a href="#contact" className={`btn ${e.popular ? 'btn--primary' : 'btn--ghost'} btn--block`}>{e.cta}</a>
+            </article>
+          ))}
+        </div>
+        <p className="note">Upgrading from Tally ERP 9? We migrate your data safely and train your team on the new screens.</p>
+      </div>
+    </section>
+  )
+}
+
+function Faq() {
+  const [open, setOpen] = useState(0)
+  return (
+    <section className="section" id="faq">
+      <div className="wrap faq">
+        <Head kicker="FAQ" title="Questions we're often asked" text="Can't find what you need? Call us and a consultant will help." />
+        <div className="faq__list">
+          {faqs.map(([q, a], i) => (
+            <div key={q} className={`faq__item ${open === i ? 'is-open' : ''}`}>
+              <button aria-expanded={open === i} onClick={() => setOpen(open === i ? -1 : i)}>
+                {q}
+                <Icon d="plus" size={18} sw={2} />
+              </button>
+              <div className="faq__a"><p>{a}</p></div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Contact() {
+  const [sent, setSent] = useState(false)
+  return (
+    <section className="section contact" id="contact">
+      <div className="wrap contact__in">
+        <div className="contact__copy">
+          <span className="kicker kicker--light">Contact</span>
+          <h2>Let's plan your next step.</h2>
+          <p>Book a free consultation with a certified consultant, at our Vashi office or online, or start a 7-day TallyPrime trial.</p>
+          <ul className="contact__list">
+            <li><Icon d="phone" /> <span><a href={tel(PHONE)}>{PHONE}</a> · <a href={tel(PHONE_ALT)}>{PHONE_ALT}</a></span></li>
+            <li><Icon d="mail" /> <a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+            <li><Icon d="pin" /> <span>{ADDRESS}</span></li>
+          </ul>
+        </div>
+        <form className="form" onSubmit={(e) => { e.preventDefault(); setSent(true) }}>
+          <h3>Request a call back</h3>
+          <div className="form__row">
+            <label>Full name<input name="name" required autoComplete="name" /></label>
+            <label>Company<input name="company" autoComplete="organization" /></label>
+          </div>
+          <div className="form__row">
+            <label>Mobile number<input name="phone" type="tel" required autoComplete="tel" /></label>
+            <label>Email<input name="email" type="email" autoComplete="email" /></label>
+          </div>
+          <label>I'm interested in
+            <select name="interest" defaultValue="TallyPrime">
+              {['TallyPrime', 'TallyPrime Server', 'Tally Cloud', 'Spine HRMS', 'Pucho AI', 'Training & AMC'].map((o) => <option key={o}>{o}</option>)}
+            </select>
+          </label>
+          <button className="btn btn--primary btn--block btn--lg" type="submit">{sent ? 'Thank you, preview only' : 'Request a call back'}</button>
+          <p className="form__note">This preview does not send enquiries yet. Please call {PHONE} or email {EMAIL}.</p>
+        </form>
+      </div>
+    </section>
+  )
+}
+
+function Footer() {
+  return (
+    <footer className="footer">
+      <div className="wrap footer__in">
+        <div className="footer__brand">
+          <span className="footer__logo"><img src={asset('seerweb-logo.webp')} alt="Seerweb ERP Solution" /></span>
+          <p>Enterprise technology and ERP solutions partner. Authorised 5-Star Certified Tally Partner.</p>
+        </div>
+        <div>
+          <h4>Platforms</h4>
+          {Object.keys(platformInfo).map((n) => <a key={n} href="#platforms">{n}</a>)}
+        </div>
+        <div>
+          <h4>Company</h4>
+          {NAV.map(([l, h]) => <a key={h} href={h}>{l}</a>)}
+        </div>
+        <div>
+          <h4>Follow</h4>
+          <a href="https://www.linkedin.com/company/vision-solutions-tally" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="https://www.youtube.com/channel/UCc87Rt4RHD4As-WxWF66RDw" target="_blank" rel="noreferrer">YouTube</a>
+          <a href="https://www.facebook.com/SeerwebERPSolutions/" target="_blank" rel="noreferrer">Facebook</a>
+        </div>
+      </div>
+      <div className="wrap footer__base">
+        <span>© 2026 Seerweb ERP Solution Pvt. Ltd. All rights reserved.</span>
+        <span><Icon d="globe" size={14} /> Vashi, Navi Mumbai · India</span>
+      </div>
+    </footer>
+  )
+}
+
+export default function App() {
+  useEffect(() => {
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add('in')), { threshold: 0.12 })
+    document.querySelectorAll('.section .wrap > *, .clients .wrap').forEach((el) => { el.classList.add('reveal'); io.observe(el) })
+    return () => io.disconnect()
+  }, [])
+  return (
+    <>
+      <Header />
+      <main>
+        <Hero />
+        <Clients />
+        <Solutions />
+        <Platforms />
+        <Approach />
+        <Industries />
+        <About />
+        <Pricing />
+        <Faq />
+        <Contact />
+      </main>
+      <Footer />
+    </>
+  )
+}
