@@ -135,63 +135,140 @@ function Header({ route }) {
 }
 
 /* ---------- hero ---------- */
-// Inner ring: the five platforms (linked to the core). Outer ring: five solutions, set between them.
-const ring = (deg, rx, ry) => [50 + rx * Math.cos((deg * Math.PI) / 180), 50 + ry * Math.sin((deg * Math.PI) / 180)]
-const NODES = [
-  ['TallyPrime', 'Accounting & GST', -90],
-  ['TallyPrime Server', 'Multi-user scale', -18],
-  ['Tally Cloud', 'Access anywhere', 54],
-  ['Spine HRMS', 'Payroll & HR', 126],
-  ['Pucho AI', 'Automation', 198],
-].map(([n, s, a]) => [n, s, ...ring(a, 30, 28)])
-const SOLS = [
-  ['CRM', 'crm', -54],
-  ['Custom Development', 'code', 18],
-  ['AI Solutions', 'ai', 90],
-  ['HRMS Solutions', 'people', 162],
-  ['Tally Customization', 'gear', 234],
-].map(([n, ic, a]) => [n, ic, ...ring(a, 39, 45)])
+// Hero visual: Seerweb at the centre. Inner circle: the five platforms we implement, 72° apart.
+// Outer circle: the five solutions we deliver, set exactly between them. Every component is linked to the logo.
+// Radii are fractions of the diagram width; the diagram is HUB_H wide-units tall, so both rings are true circles.
+const HUB_H = 0.95
+const HUB_RI = 0.27
+const HUB_RO = 0.43
+const place = (deg, r) => {
+  const a = (deg * Math.PI) / 180
+  return { left: 50 + r * 100 * Math.cos(a), top: 50 + (r / HUB_H) * 100 * Math.sin(a) }
+}
+const HUB = [
+  ...[
+    ['TallyPrime', 'Accounting & GST'],
+    ['TallyPrime Server', 'Multi-user scale'],
+    ['Tally Cloud', 'Access anywhere'],
+    ['Spine HRMS', 'Payroll & HR'],
+    ['Pucho AI', 'Automation'],
+  ].map(([n, x], i) => ({ k: 'p', n, x, ...place(-90 + i * 72, HUB_RI) })),
+  ...[
+    ['CRM', 'crm'],
+    ['Custom Development', 'code'],
+    ['AI Solutions', 'ai'],
+    ['HRMS Solutions', 'people'],
+    ['Tally Customization', 'gear'],
+  ].map(([n, x], i) => ({ k: 's', n, x, ...place(-54 + i * 72, HUB_RO) })),
+]
 
 function HubDiagram() {
   return (
     <div className="hubwrap">
-      <div className="hub" aria-label="Seerweb connects TallyPrime, TallyPrime Server, Tally Cloud, Spine HRMS and Pucho AI, and delivers CRM, custom development, AI, HRMS and Tally customization">
+      <div className="hub" aria-label="Seerweb at the centre, linked to the platforms it implements (TallyPrime, TallyPrime Server, Tally Cloud, Spine HRMS, Pucho AI) and the solutions it delivers (CRM, custom development, AI solutions, HRMS solutions, Tally customization)">
         <svg className="hub__lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <defs>
-            <linearGradient id="ln" x1="0" x2="1">
+            <linearGradient id="ln" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="0">
               <stop offset="0" stopColor="#00AEE4" />
               <stop offset="1" stopColor="#62518F" />
             </linearGradient>
           </defs>
-          <ellipse cx="50" cy="50" rx="39" ry="45" className="hub__ring" />
-          <ellipse cx="50" cy="50" rx="30" ry="28" className="hub__ring hub__ring--in" />
-          {NODES.map(([n, , x, y]) => (
-            <line key={n} x1="50" y1="50" x2={x} y2={y} stroke="url(#ln)" className="hub__line" />
+          <ellipse cx="50" cy="50" rx={HUB_RO * 100} ry={(HUB_RO / HUB_H) * 100} className="hub__ring" />
+          <ellipse cx="50" cy="50" rx={HUB_RI * 100} ry={(HUB_RI / HUB_H) * 100} className="hub__ring hub__ring--in" />
+          {HUB.map((h) => (
+            <line key={h.n} x1="50" y1="50" x2={h.left} y2={h.top} stroke="url(#ln)" className={`hub__line ${h.k === 's' ? 'hub__line--s' : ''}`} />
           ))}
         </svg>
         <div className="hub__core">
           <img src={asset('seerweb-mark.webp')} alt="" />
           <span>Seerweb</span>
         </div>
-        {NODES.map(([n, s, x, y], i) => (
-          <div key={n} className="hub__node" style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${i * 0.1}s` }}>
-            <strong>{n}</strong>
-            <small>{s}</small>
-          </div>
-        ))}
-        {SOLS.map(([n, ic, x, y], i) => (
-          <div key={n} className="hub__sol" style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${0.5 + i * 0.1}s` }}>
-            <Icon d={ic} size={15} sw={1.8} /> {n}
-          </div>
-        ))}
+        {HUB.map((h, i) =>
+          h.k === 'p' ? (
+            <div key={h.n} className="hub__node" style={{ left: `${h.left}%`, top: `${h.top}%`, animationDelay: `${i * 0.07}s` }}>
+              <strong>{h.n}</strong>
+              <small>{h.x}</small>
+            </div>
+          ) : (
+            <div key={h.n} className="hub__sol" style={{ left: `${h.left}%`, top: `${h.top}%`, animationDelay: `${i * 0.07}s` }}>
+              <Icon d={h.x} size={15} sw={1.8} />
+              <span>{h.n}</span>
+            </div>
+          ),
+        )}
       </div>
       <div className="hub__legend" aria-hidden="true">
-        <span><i className="lg lg--p" /> Platforms</span>
-        <span><i className="lg lg--s" /> Solutions</span>
+        <span><i className="lg lg--p" /> Platforms we implement</span>
+        <span><i className="lg lg--s" /> Solutions we deliver</span>
       </div>
       <ul className="hub__chips">
-        {SOLS.map(([n, ic]) => (
-          <li key={n}><Icon d={ic} size={15} sw={1.8} /> {n}</li>
+        {HUB.filter((h) => h.k === 's').map((h) => (
+          <li key={h.n}><Icon d={h.x} size={15} sw={1.8} /> {h.n}</li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+// Isometric version of the hub (after the reference image): a tilted grid floor, glass tiles and a raised centre.
+// Platforms (inner ring) are stacked double tiles; solutions (outer ring) are single tiles. Labels stand upright.
+const ISO_RI = 0.27
+const ISO_RO = 0.43
+const isoAt = (deg, r) => {
+  const a = (deg * Math.PI) / 180
+  return { x: 50 + r * 100 * Math.cos(a), y: 50 + r * 100 * Math.sin(a) }
+}
+const ISO = [
+  ...['TallyPrime', 'TallyPrime Server', 'Tally Cloud', 'Spine HRMS', 'Pucho AI'].map((n, i) => ({ k: 'p', n, tone: i % 2 ? 'v' : 'c', ...isoAt(-90 + i * 72, ISO_RI) })),
+  ...[['CRM', 'crm'], ['Custom Development', 'code'], ['AI Solutions', 'ai'], ['HRMS Solutions', 'people'], ['Tally Customization', 'gear']].map(([n, ic], i) => ({ k: 's', n, ic, ...isoAt(-54 + i * 72, ISO_RO) })),
+]
+
+function IsoHub() {
+  return (
+    <div className="isowrap">
+      <div className="iso" aria-label="Seerweb at the centre, linked to the platforms it implements (TallyPrime, TallyPrime Server, Tally Cloud, Spine HRMS, Pucho AI) and the solutions it delivers (CRM, custom development, AI solutions, HRMS solutions, Tally customization)">
+        <div className="iso__plane">
+          <div className="iso__grid" aria-hidden="true" />
+          <svg className="iso__lines" viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <linearGradient id="isoln" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="100">
+                <stop offset="0" stopColor="#00AEE4" />
+                <stop offset="1" stopColor="#62518F" />
+              </linearGradient>
+            </defs>
+            {ISO.map((t) => (
+              <g key={t.n} className={t.k === 's' ? 'iso__ln--s' : ''}>
+                <line x1="50" y1="50" x2={t.x} y2={t.y} stroke="url(#isoln)" className="iso__ln" />
+                <circle cx={t.x} cy={t.y} r="0.9" className="iso__dot" />
+              </g>
+            ))}
+          </svg>
+          <div className="iso__hub" aria-hidden="true"><i /><i /></div>
+          {ISO.map((t, i) => (
+            <div key={t.n} className={`iso__tile iso__tile--${t.k} ${t.tone === 'v' ? 'is-v' : ''}`} style={{ left: `${t.x}%`, top: `${t.y}%`, animationDelay: `${i * 0.06}s` }}>
+              {t.k === 'p' && <span className="iso__layer iso__layer--base" />}
+              <span className="iso__layer iso__layer--top">
+                <b /><b /><b />
+              </span>
+            </div>
+          ))}
+          {ISO.map((t) => (
+            <div key={`${t.n}-l`} className={`iso__label iso__label--${t.k}`} style={{ left: `${t.x}%`, top: `${t.y}%` }}>
+              <span>{t.k === 's' && <Icon d={t.ic} size={13} sw={1.9} />}{t.n}</span>
+            </div>
+          ))}
+          <div className="iso__logo">
+            <span><img src={asset('seerweb-mark.webp')} alt="" /></span>
+          </div>
+        </div>
+      </div>
+      <div className="hub__legend" aria-hidden="true">
+        <span><i className="lg lg--p" /> Platforms we implement</span>
+        <span><i className="lg lg--s" /> Solutions we deliver</span>
+      </div>
+      <ul className="hub__chips">
+        {ISO.filter((t) => t.k === 's').map((t) => (
+          <li key={t.n}><Icon d={t.ic} size={15} sw={1.8} /> {t.n}</li>
         ))}
       </ul>
     </div>
@@ -219,10 +296,10 @@ function Hero() {
           <ul className="hero__trust">
             <li><strong>5★</strong><span>Certified Tally Partner</span></li>
             <li><strong>15+</strong><span>Years of Tally expertise</span></li>
-            <li><strong>5</strong><span>Enterprise platforms</span></li>
+            <li><strong>5</strong><span>Partner platforms supported</span></li>
           </ul>
         </div>
-        <HubDiagram />
+        <IsoHub />
       </div>
     </section>
   )
@@ -506,7 +583,7 @@ function Footer() {
         </div>
       </div>
       <div className="wrap footer__base">
-        <span>© 2026 Seerweb ERP Solution Pvt. Ltd. All rights reserved.</span>
+        <span>© 2026 Seerweb ERP Solution Pvt. Ltd. All rights reserved. TallyPrime and related names are trademarks of Tally Solutions Pvt. Ltd.; Spine HRMS and Pucho AI belong to their respective owners. Seerweb is an authorised partner.</span>
         <span><Icon d="globe" size={14} /> Vashi, Navi Mumbai · India</span>
       </div>
     </footer>
