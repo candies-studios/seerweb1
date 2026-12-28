@@ -55,7 +55,26 @@ const P = {
   layers: 'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5',
   menu: 'M4 7h16M4 12h16M4 17h16',
   close: 'M6 6l12 12M18 6L6 18',
+  factory: 'M3 20V10l5 3V10l5 3V10l5 3V4h3v16zM7 17h2M12 17h2M17 17h2',
+  bag: 'M5 8h14l-1 12H6zM9 8V6.5a3 3 0 0 1 6 0V8',
+  pill: 'M10.5 20.5a5 5 0 0 1-7-7l6-6a5 5 0 0 1 7 7zM8.5 8.5l7 7',
+  truck: 'M2 6h11v10H2zM13 10h4l3 3v3h-7M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+  briefcase: 'M3 8h18v11H3zM9 8V5h6v3M3 13h18',
+  cap: 'M2 9l10-5 10 5-10 5zM6 11v5c3 2.5 9 2.5 12 0v-5M22 9v5',
+  crm: 'M4 5h16v11H8l-4 4zM8 9h8M8 12h5',
+  code: 'M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14',
+  gear: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12l2-1-1-3-2.2.2-1.4-1.4L16.6 4.6l-3-1-1 2h-1.2l-1-2-3 1 .2 2.2L6.2 8.2 4 8 3 11l2 1v0l-2 1 1 3 2.2-.2 1.4 1.4-.2 2.2 3 1 1-2h1.2l1 2 3-1-.2-2.2 1.4-1.4 2.2.2 1-3z',
 }
+const IND_ICONS = { Manufacturing: 'factory', Retail: 'bag', Pharma: 'pill', 'FMCG & Distribution': 'truck', Services: 'briefcase', Education: 'cap' }
+
+/* brand glyphs for the footer */
+const SOCIAL = [
+  ['Facebook', 'https://www.facebook.com/SeerwebERPSolutions/', <path key="f" d="M14 8.5V6.8c0-.8.5-1.3 1.3-1.3H17V2.6h-2.5C11.9 2.6 10.6 4.2 10.6 6.6v1.9H8v3h2.6V21H14v-9.5h2.6l.4-3z" fill="currentColor" />],
+  ['Instagram', 'https://www.instagram.com/seerweb_?igsh=MXg2d2doaTNuem4wdA%3D%3D', <g key="i" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" /></g>],
+  ['YouTube', 'https://www.youtube.com/channel/UCc87Rt4RHD4As-WxWF66RDw', <g key="y"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor" /><path d="M10 9l5 3-5 3z" fill="var(--navy)" /></g>],
+  ['LinkedIn', 'https://www.linkedin.com/company/vision-solutions-tally', <path key="l" d="M4 9h3.5v11H4zM5.75 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM9.5 9H13v1.6c.5-.9 1.7-1.9 3.6-1.9 3.6 0 4.2 2.3 4.2 5.4V20h-3.5v-5.2c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V20H9.5z" fill="currentColor" />],
+  ['X (Twitter)', 'https://x.com/VisionSolTally', <path key="x" d="M17.6 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.2 21H2.1l7.3-8.3L1.8 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.6 4.7H5.8z" fill="currentColor" />],
+]
 const Icon = ({ d, size = 22, sw = 1.6 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d={P[d]} />
@@ -116,40 +135,65 @@ function Header({ route }) {
 }
 
 /* ---------- hero ---------- */
+// Inner ring: the five platforms (linked to the core). Outer ring: five solutions, set between them.
+const ring = (deg, rx, ry) => [50 + rx * Math.cos((deg * Math.PI) / 180), 50 + ry * Math.sin((deg * Math.PI) / 180)]
 const NODES = [
-  ['TallyPrime', 'Accounting & GST', 50, 8],
-  ['TallyPrime Server', 'Multi-user scale', 92, 38],
-  ['Tally Cloud', 'Access anywhere', 77, 88],
-  ['Spine HRMS', 'Payroll & HR', 23, 88],
-  ['Pucho AI', 'Automation', 8, 38],
-]
+  ['TallyPrime', 'Accounting & GST', -90],
+  ['TallyPrime Server', 'Multi-user scale', -18],
+  ['Tally Cloud', 'Access anywhere', 54],
+  ['Spine HRMS', 'Payroll & HR', 126],
+  ['Pucho AI', 'Automation', 198],
+].map(([n, s, a]) => [n, s, ...ring(a, 30, 28)])
+const SOLS = [
+  ['CRM', 'crm', -54],
+  ['Custom Development', 'code', 18],
+  ['AI Solutions', 'ai', 90],
+  ['HRMS Solutions', 'people', 162],
+  ['Tally Customization', 'gear', 234],
+].map(([n, ic, a]) => [n, ic, ...ring(a, 39, 45)])
 
 function HubDiagram() {
   return (
-    <div className="hub" aria-label="Seerweb connects TallyPrime, TallyPrime Server, Tally Cloud, Spine HRMS and Pucho AI">
-      <svg className="hub__lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="ln" x1="0" x2="1">
-            <stop offset="0" stopColor="#00AEE4" />
-            <stop offset="1" stopColor="#62518F" />
-          </linearGradient>
-        </defs>
-        <circle cx="50" cy="52" r="34" className="hub__ring" />
-        <circle cx="50" cy="52" r="22" className="hub__ring hub__ring--in" />
-        {NODES.map(([n, , x, y]) => (
-          <line key={n} x1="50" y1="52" x2={x} y2={y} stroke="url(#ln)" className="hub__line" />
-        ))}
-      </svg>
-      <div className="hub__core">
-        <img src={asset('seerweb-mark.webp')} alt="" />
-        <span>Seerweb</span>
-      </div>
-      {NODES.map(([n, s, x, y], i) => (
-        <div key={n} className="hub__node" style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${i * 0.12}s` }}>
-          <strong>{n}</strong>
-          <small>{s}</small>
+    <div className="hubwrap">
+      <div className="hub" aria-label="Seerweb connects TallyPrime, TallyPrime Server, Tally Cloud, Spine HRMS and Pucho AI, and delivers CRM, custom development, AI, HRMS and Tally customization">
+        <svg className="hub__lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="ln" x1="0" x2="1">
+              <stop offset="0" stopColor="#00AEE4" />
+              <stop offset="1" stopColor="#62518F" />
+            </linearGradient>
+          </defs>
+          <ellipse cx="50" cy="50" rx="39" ry="45" className="hub__ring" />
+          <ellipse cx="50" cy="50" rx="30" ry="28" className="hub__ring hub__ring--in" />
+          {NODES.map(([n, , x, y]) => (
+            <line key={n} x1="50" y1="50" x2={x} y2={y} stroke="url(#ln)" className="hub__line" />
+          ))}
+        </svg>
+        <div className="hub__core">
+          <img src={asset('seerweb-mark.webp')} alt="" />
+          <span>Seerweb</span>
         </div>
-      ))}
+        {NODES.map(([n, s, x, y], i) => (
+          <div key={n} className="hub__node" style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${i * 0.1}s` }}>
+            <strong>{n}</strong>
+            <small>{s}</small>
+          </div>
+        ))}
+        {SOLS.map(([n, ic, x, y], i) => (
+          <div key={n} className="hub__sol" style={{ left: `${x}%`, top: `${y}%`, animationDelay: `${0.5 + i * 0.1}s` }}>
+            <Icon d={ic} size={15} sw={1.8} /> {n}
+          </div>
+        ))}
+      </div>
+      <div className="hub__legend" aria-hidden="true">
+        <span><i className="lg lg--p" /> Platforms</span>
+        <span><i className="lg lg--s" /> Solutions</span>
+      </div>
+      <ul className="hub__chips">
+        {SOLS.map(([n, ic]) => (
+          <li key={n}><Icon d={ic} size={15} sw={1.8} /> {n}</li>
+        ))}
+      </ul>
     </div>
   )
 }
@@ -190,11 +234,17 @@ function Clients() {
     <section className="clients">
       <div className="wrap">
         <p className="clients__title">Trusted by organisations across warehousing, manufacturing, distribution and education</p>
-        <div className="clients__row">
-          {clients.map((c) => (
-            <span key={c.name} className="clients__logo" title={c.name}>
-              <img src={c.src} alt={c.name} loading="lazy" />
-            </span>
+      </div>
+      <div className="marquee" aria-label="Client logos">
+        <div className="marquee__track">
+          {[0, 1].map((copy) => (
+            <div key={copy} className="marquee__set" aria-hidden={copy === 1}>
+              {clients.map((c) => (
+                <span key={c.name} className="clients__logo" title={c.name}>
+                  <img src={c.src} alt={copy ? '' : c.name} />
+                </span>
+              ))}
+            </div>
           ))}
         </div>
       </div>
@@ -296,6 +346,7 @@ function Industries() {
         <div className="inds">
           {industries.map(([t, d]) => (
             <div key={t} className="ind">
+              <span className="ind__icon"><Icon d={IND_ICONS[t] || 'layers'} size={26} sw={1.5} /></span>
               <h3>{t}</h3>
               <p>{d}</p>
             </div>
@@ -431,9 +482,11 @@ function Footer() {
           <span className="footer__logo"><img src={asset('seerweb-logo.webp')} alt="Seerweb ERP Solution" /></span>
           <p>Enterprise technology and ERP solutions partner. Authorised 5-Star Certified Tally Partner.</p>
           <div className="footer__social">
-            <a href="https://www.linkedin.com/company/vision-solutions-tally" target="_blank" rel="noreferrer">LinkedIn</a>
-            <a href="https://www.youtube.com/channel/UCc87Rt4RHD4As-WxWF66RDw" target="_blank" rel="noreferrer">YouTube</a>
-            <a href="https://www.facebook.com/SeerwebERPSolutions/" target="_blank" rel="noreferrer">Facebook</a>
+            {SOCIAL.map(([n, href, glyph]) => (
+              <a key={n} href={href} target="_blank" rel="noreferrer" aria-label={`Seerweb on ${n}`} title={n}>
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">{glyph}</svg>
+              </a>
+            ))}
           </div>
         </div>
         <div>
