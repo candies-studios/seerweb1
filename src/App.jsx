@@ -377,7 +377,7 @@ function Hero() {
             <li><strong>5</strong><span>Partner platforms supported</span></li>
           </ul>
         </div>
-        <ErpCore />
+        <IsoHub />
       </div>
     </section>
   )
