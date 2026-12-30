@@ -139,6 +139,43 @@ button { font: inherit; }
 .iso__logo img { width: 70%; }
 @keyframes isoin { from { opacity: 0; } }
 
+/* hero: operational-core diagram. All sizes are in cqw, so it scales with the column. */
+.erpwrap { justify-self: end; width: 100%; max-width: 600px; container-type: inline-size; }
+.erp { position: relative; width: 100%; aspect-ratio: 100 / 104; }
+.erp__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.erp__orbit { fill: none; stroke: rgba(0, 174, 228, 0.16); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.erp__orbit--2 { stroke: rgba(98, 81, 143, 0.1); }
+.erp__fl--c { fill: rgba(0, 121, 166, 0.55); }
+.erp__fl--a { fill: rgba(216, 77, 43, 0.45); }
+.erp__wire { fill: none; stroke: #2a6f99; stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.erp__pulse { fill: none; stroke: #09caf4; stroke-width: 2.2; vector-effect: non-scaling-stroke; stroke-dasharray: 3 40; stroke-linecap: round; animation: erpflow 2.4s linear infinite; }
+@keyframes erpflow { from { stroke-dashoffset: 43; } to { stroke-dashoffset: 0; } }
+.erp__dot { fill: #d84d2b; stroke: #fff; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+
+.erp__core { position: absolute; left: 50%; top: calc(50 / 104 * 100%); width: 0; height: 0; animation: erpfloat 5s ease-in-out infinite; }
+@keyframes erpfloat { 50% { transform: translateY(-0.8cqw); } }
+.erp__core > span { position: absolute; display: block; }
+.erp__shadow { left: -24cqw; top: 9.5cqw; width: 48cqw; height: 9cqw; border-radius: 50%; background: radial-gradient(closest-side, rgba(10, 60, 110, 0.28), transparent); filter: blur(1.2cqw); }
+.erp__base-bot { left: -19cqw; top: -1.6cqw; width: 38cqw; height: 15.2cqw; border-radius: 50%; background: linear-gradient(90deg, #0a4f80, #1d3f73 50%, #2e2866); }
+.erp__base-side { left: -19cqw; top: 0; width: 38cqw; height: 6cqw; background: linear-gradient(90deg, #0b5e92 0%, #1a83b8 30%, #2a5c99 65%, #3a3170 100%); }
+.erp__base-top { left: -19cqw; top: -7.6cqw; width: 38cqw; height: 15.2cqw; border-radius: 50%; background: radial-gradient(ellipse at 50% 40%, #7fd3f0, #2a8fc4 70%); box-shadow: inset 0 0 0 0.35cqw rgba(255, 255, 255, 0.45); }
+.erp__top-bot { left: -15.5cqw; top: -7cqw; width: 31cqw; height: 12cqw; border-radius: 50%; background: #c9d8ea; box-shadow: 0 0.6cqw 1.6cqw rgba(10, 60, 110, 0.3); }
+.erp__top-side { left: -15.5cqw; top: -5cqw; width: 31cqw; height: 4cqw; background: linear-gradient(90deg, #d6e2f0, #ffffff 40%, #e8eef7 70%, #c8d5e6); }
+.erp__face { left: -15.5cqw; top: -11cqw; width: 31cqw; height: 12cqw; border-radius: 50%; display: flex !important; align-items: center; justify-content: center; gap: 1.4cqw; background: radial-gradient(ellipse at 50% 30%, #ffffff 55%, #eef3fa); box-shadow: inset 0 -0.3cqw 0 rgba(10, 60, 110, 0.06); }
+.erp__face img { width: 5.6cqw; height: auto; }
+.erp__face strong { display: block; font: 800 clamp(10px, 2.6cqw, 16px)/1 var(--display); letter-spacing: 0.06em; color: #12355f; }
+.erp__face small { display: block; margin-top: 0.4cqw; font: 700 clamp(7px, 1.25cqw, 8.5px)/1.1 var(--display); letter-spacing: 0.08em; text-transform: uppercase; color: #4a6a8f; }
+
+.erp__card { position: absolute; z-index: 2; transform: translate(-50%, -50%); width: 24cqw; padding: 2cqw 1.6cqw 1.8cqw; border-radius: 2.6cqw; background: #fff; border: 1px solid #e1e7f1; box-shadow: 0 1.6cqw 4cqw rgba(16, 52, 96, 0.1); text-align: center; transition: transform 0.25s, box-shadow 0.25s; }
+.erp__card:hover { transform: translate(-50%, calc(-50% - 4px)); box-shadow: 0 2.4cqw 5cqw rgba(16, 52, 96, 0.16); }
+.erp__card--wide { width: 32cqw; }
+.erp__ic { position: relative; display: inline-grid; place-items: center; width: 6.6cqw; height: 6.6cqw; min-width: 30px; min-height: 30px; border-radius: 1.8cqw; color: #12557f; background: linear-gradient(135deg, rgba(9, 202, 244, 0.18), rgba(98, 81, 143, 0.14)); }
+.erp__ic i { position: absolute; right: -0.5cqw; bottom: -0.5cqw; width: 1.8cqw; height: 1.8cqw; min-width: 8px; min-height: 8px; border-radius: 50%; background: #d84d2b; border: 2px solid #fff; }
+.erp__card h3 { margin-top: 1.2cqw; padding-bottom: 1cqw; border-bottom: 1px solid #dbe3ee; font: 800 clamp(10px, 2.15cqw, 13.5px)/1.2 var(--display); letter-spacing: 0.01em; text-transform: uppercase; color: #12355f; }
+.erp__card p { margin-top: 0.9cqw; font-size: clamp(9px, 1.75cqw, 11.5px); line-height: 1.45; color: #4f5f78; }
+.erp__card p span { display: block; }
+@media (prefers-reduced-motion: reduce) { .erp__core, .erp__pulse { animation: none; } .erp__pulse { display: none; } }
+
 /* clients */
 .clients { border-block: 1px solid var(--line); background: #fff; padding: 40px 0; }
 .clients__title { text-align: center; font: 600 13px var(--display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
@@ -360,7 +397,7 @@ button { font: inherit; }
   .nav .nav__cta-m { display: inline-flex; margin-top: 16px; border: 0; padding: 0 20px; color: #fff; }
   .header.is-scrolled .nav { top: 76px; }
   .hero__in { grid-template-columns: 1fr; padding: 56px 0 72px; gap: 40px; }
-  .hubwrap, .isowrap { justify-self: center; }
+  .hubwrap, .isowrap, .erpwrap { justify-self: center; }
   .cards, .prices { grid-template-columns: 1fr 1fr; }
   .plat, .about, .faq, .contact__in { grid-template-columns: 1fr; gap: 36px; }
   .inds { grid-template-columns: 1fr 1fr; }
@@ -380,6 +417,15 @@ button { font: inherit; }
   .cards, .prices, .inds, .steps, .form__row { grid-template-columns: 1fr; }
   .clients__logo { width: 150px; height: 84px; }
   .hub__sol, .hub__line--s, .hub__ring:not(.hub__ring--in), .hub__legend, .iso__tile--s, .iso__label--s, .iso__ln--s { display: none; }
+  .erp { aspect-ratio: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-top: 44cqw; }
+  .erp__svg { display: none; }
+  .erp__core { top: 20cqw; transform: scale(1.4); animation: none; }
+  .erp__card, .erp__card--wide { position: static; transform: none; width: auto; padding: 14px 10px; border-radius: 14px; }
+  .erp__card:hover { transform: none; }
+  .erp__card--wide { grid-column: 1 / -1; order: 9; }
+  .erp__card h3 { font-size: 11.5px; margin-top: 8px; padding-bottom: 6px; }
+  .erp__card p { font-size: 10.5px; margin-top: 6px; }
+  .erp__ic { border-radius: 10px; }
   .hub__node { width: 25cqw; padding: 2cqw 1cqw; }
   .hub__node strong { font-size: 10.5px; white-space: normal; line-height: 1.2; }
   .hub__node small { display: none; }
